@@ -1,0 +1,8 @@
+stages:
+  train:
+    cmd: python src/train.py --csv data/dataset_malwares.csv --out models/malwareclassifier.pkl
+    deps:
+      - src/train.py
+      - data/dataset_malwares.csv
+    outs:
+      - models/malwareclassifier.pkl
