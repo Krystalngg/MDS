@@ -1,0 +1,14 @@
+artifact_uri: file:D:/DungProject/VIP/mlruns/0/a764b037a30943d69a26aeda1258ac02/artifacts
+end_time: 1756150248299
+entry_point_name: ''
+experiment_id: '0'
+lifecycle_stage: active
+run_id: a764b037a30943d69a26aeda1258ac02
+run_name: spiffy-yak-841
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1756150241266
+status: 3
+tags: []
+user_id: FlyCody

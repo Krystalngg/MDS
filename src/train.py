@@ -3,7 +3,8 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report, accuracy_score
+from sklearn.metrics import classification_report, accuracy_score, f1_score, precision_score, recall_score
+import time, json
 
 def train(csv_path, model_out, random_state=42):
     df = pd.read_csv(csv_path)
@@ -40,6 +41,29 @@ def train(csv_path, model_out, random_state=42):
 
         print(f"Best: {best_name}  Acc: {best_acc:.4f}")
         print(classification_report(y_te, y_pred, target_names=["Benign","Malware"]))
+
+        # === Lưu candidate model & metrics ===
+        ts = time.strftime("%Y%m%d-%H%M%S")
+        os.makedirs("models/candidates", exist_ok=True)
+        candidate_path = f"models/candidates/model-{ts}.pkl"
+        metrics_path   = f"models/candidates/metrics-{ts}.json"
+
+        joblib.dump(best_model, candidate_path)
+
+        metrics = {
+            "timestamp": ts,
+            "accuracy": accuracy_score(y_te, y_pred),
+            "f1": f1_score(y_te, y_pred, zero_division=0),
+            "precision": precision_score(y_te, y_pred, zero_division=0),
+            "recall": recall_score(y_te, y_pred, zero_division=0),
+            "candidate_path": candidate_path
+        }
+        with open(metrics_path, "w") as f:
+            json.dump(metrics, f, indent=2)
+
+        print("Saved candidate:", candidate_path)
+        print("Saved metrics:", metrics_path)
+
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

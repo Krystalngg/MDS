@@ -1,0 +1,22 @@
+artifact_path: file:D:/DungProject/VIP/mlruns/0/models/m-b535061bafb642ee8314067faa5e0f87/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.8
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.1
+mlflow_version: 3.3.1
+model_id: m-b535061bafb642ee8314067faa5e0f87
+model_size_bytes: 2300137
+model_uuid: m-b535061bafb642ee8314067faa5e0f87
+prompts: null
+run_id: de7c128b6729431d80d1f625c07cdc36
+utc_time_created: '2025-08-25 18:02:20.843029'

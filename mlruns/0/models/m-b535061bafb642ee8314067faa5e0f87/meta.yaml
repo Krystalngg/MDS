@@ -1,0 +1,10 @@
+artifact_location: file:D:/DungProject/VIP/mlruns/0/models/m-b535061bafb642ee8314067faa5e0f87/artifacts
+creation_timestamp: 1756144940790
+experiment_id: '0'
+last_updated_timestamp: 1756144945230
+model_id: m-b535061bafb642ee8314067faa5e0f87
+model_type: null
+name: model
+source_run_id: de7c128b6729431d80d1f625c07cdc36
+status: 2
+status_message: null
