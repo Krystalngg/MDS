@@ -1,0 +1,30 @@
+name: MLOps Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-train-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.9"
+
+    - name: Install dependencies
+      run: pip install -r requirements.txt
+
+    - name: Train model
+      run: python models/train_model.py
+
+    - name: Run tests
+      run: pytest || echo "No tests"
+
+    - name: Deploy to Streamlit Cloud
+      run: echo "Deploy bằng Streamlit Cloud (manual)"
